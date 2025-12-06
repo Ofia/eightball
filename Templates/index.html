@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic 8 Ball</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>MAGIC 8 BALL</h1>
+        
+        <div class="eight-ball-container">
+            {% if answer %}
+            <img src="{{ url_for('static', filename='eightball11.png') }}" alt="8 Ball" class="eight-ball">
+            <div class="answer-display">
+            {{ answer }}
+            </div>
+           
+            {% else %}
+            <img src="{{ url_for('static', filename='eightball.png') }}" alt="8 Ball" class="eight-ball">
+            {% endif %}
+        </div>
+
+        <form method="POST" action="/shake" id="shakeForm" onsubmit="return shakeAnimation()">
+        <input type="text" name="question" id="questionInput" placeholder="Ask your question..." required>
+        <button type="submit">SHAKE THE BALL</button>
+        </form>
+    </div>
+    <script>
+        function shakeAnimation() {
+        const ball = document.querySelector('.eight-ball-container');
+        const button = document.querySelector('button[type="submit"]');
+        const input = document.getElementById('questionInput');
+        
+        // Disable button and input during animation
+        button.disabled = true;
+        input.disabled = true;
+        
+        // Add shake class
+        ball.classList.add('shaking');
+        
+        // Submit form after 1.5 seconds
+        setTimeout(function() {
+            document.getElementById('shakeForm').submit();
+        }, 1500);
+        
+        // Prevent immediate form submission
+        return false;
+    }
+</script>
+</body>
+</html>
